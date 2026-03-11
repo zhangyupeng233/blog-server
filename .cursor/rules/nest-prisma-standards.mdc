@@ -1,0 +1,13 @@
+---
+description: NestJS + Prisma 项目编码与接口规范
+globs: "**/*.ts"
+alwaysApply: false
+---
+
+# NestJS + Prisma 规范
+
+- **数据访问**：通过注入 `PrismaService` 在 Service 层完成查询，Controller 不直接写 Prisma 调用。
+- **入参校验**：接口入参使用 DTO + `class-validator` 装饰器，配合全局 `ValidationPipe`。
+- **错误处理**：使用 Nest 内置异常（`NotFoundException`、`ForbiddenException`、`ConflictException` 等），由统一异常过滤器返回统一错误体。
+- **安全**：密码必须经 bcrypt 哈希后落库；JWT 仅使用 access token，密钥从环境变量 `JWT_SECRET` 读取。
+- **模块与命名**：按资源划分模块（如 `auth`、`article`、`comment`、`like`），每模块包含 `*.module.ts`、`*.controller.ts`、`*.service.ts` 及 `dto/`；文件名与类名使用 kebab-case / PascalCase 对应。

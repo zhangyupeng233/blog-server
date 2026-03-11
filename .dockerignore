@@ -1,0 +1,14 @@
+node_modules
+.git
+.env
+.env.*
+!.env.example
+dist
+coverage
+*.md
+!README.md
+test
+.github
+.cursor
+*.log
+.DS_Store
